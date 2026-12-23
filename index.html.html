@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Decreto de Reyes para Leovel">
+    <meta property="og:description" content="Trono, vampiros, dragones y un vale extra.">
+    <meta property="og:type" content="website">
+    <title>Decreto • Leovel</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #2e1065 0%, #07060a 68%);
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #f4f4f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .trono {
+            max-width: 560px;
+            width: 100%;
+            background: #120b16;
+            border: 2px solid #7f1d1d;
+            box-shadow: 0 0 0 2px #4c1d95, 0 20px 45px rgba(0, 0, 0, 0.85);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+        .sello {
+            display: inline-block;
+            font-size: 0.78em;
+            letter-spacing: 2px;
+            color: #d4af37;
+            border: 1px solid #991b1b;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            margin: 0 0 12px;
+            color: #e11d48;
+            font-size: 1.9em;
+        }
+        .pergamino {
+            text-align: left;
+            background: #190d22;
+            border-left: 4px solid #d4af37;
+            border-radius: 6px;
+            padding: 18px 20px;
+            margin: 18px 0;
+            line-height: 1.6;
+            color: #e4e4e7;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .btn {
+            background: #7f1d1d;
+            color: #fef3c7;
+            border: 1px solid #d4af37;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px 4px;
+        }
+        .btn:hover {
+            background: #581c87;
+        }
+        .btn-sec {
+            background: #09090b;
+            border-color: #4c1d95;
+            color: #d4d4d8;
+        }
+        input[type="text"] {
+            width: 85%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #7e22ce;
+            background: #07060a;
+            color: #fff;
+            font-family: inherit;
+            margin: 10px 0;
+        }
+        .pacto {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #1c0916;
+            border: 1px dashed #e11d48;
+            color: #fecdd3;
+        }
+        .oculto {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="trono">
+        <div id="paso1">
+            <div class="sello">DECRETO DE SANGRE Y BRASA</div>
+            <h1>Leovel</h1>
+            <p>Los reyes vienen con corte vampírica y un dragón al acecho. Abre el sello.</p>
+            <button class="btn" onclick="ir('paso2')">Romper sello</button>
+        </div>
+
+        <div id="paso2" class="oculto">
+            <h1>Petición Real</h1>
+            <div class="pergamino">
+                Leovel, si esta noche pasan los reyes, que no se vayan sin dejar:
+                <ul>
+                    <li>Chocolates bien oscuros</li>
+                    <li>Un peluche del gato Lucifer</li>
+                    <li>Una salida a bar, restaurante o antro a lokear y pasarla bien</li>
+                </ul>
+                Y si les sobra algo en la cripta, que caiga para ti también.
+                <br><br>
+                Att. Shelby Michell 🥷🏻
+            </div>
+            <input type="text" id="deseoAmigo" placeholder="Escribe tu deseo para el costal">
+            <br>
+            <button class="btn" onclick="guardarDeseo()">Sellar deseo y ver el vale</button>
+        </div>
+
+        <div id="paso3" class="oculto">
+            <h1>Pacto Extra</h1>
+            <p id="textoDeseo"></p>
+            <button class="btn" id="btnVale" onclick="verVale()">Revelar vale</button>
+            <div id="cajaVale" class="pacto oculto">
+                <strong>Vale de compas: noche de bar, restaurante o antro para lokear sin dramas.</strong>
+            </div>
+            <br>
+            <button class="btn btn-sec" onclick="ir('paso2')">Volver</button>
+        </div>
+    </div>
+
+    <script>
+        const NOMBRE_OBJETIVO = "Leovel";
+
+        function ir(id) {
+            ['paso1', 'paso2', 'paso3'].forEach(p =>
+                document.getElementById(p).classList.add('oculto')
+            );
+            document.getElementById(id).classList.remove('oculto');
+        }
+
+        function guardarDeseo() {
+            const d = document.getElementById('deseoAmigo').value.trim();
+            document.getElementById('textoDeseo').innerText = d
+                ? 'Anotado para ' + NOMBRE_OBJETIVO + ': ' + d
+                : 'Sin texto, igual queda sellado.';
+            ir('paso3');
+        }
+
+        function verVale() {
+            document.getElementById('btnVale').classList.add('oculto');
+            document.getElementById('cajaVale').classList.remove('oculto');
+        }
+    </script>
+</body>
+</html>
